@@ -1,51 +1,54 @@
 # Atelier Nova
 
-Responsive website for a women's hair salon in Polish, English and Ukrainian, built without frameworks or build tools.
+A responsive website for a women's hair salon in Polish, English and Ukrainian, built without frameworks or build tools.
+
+**[Demo](https://kkamilll.github.io/hairSalon/)**: a sample salon, the contact details and booking links are placeholders.
+
+![Atelier Nova home page](docs/screenshot.jpg)
 
 ## Features
 
-- **Hero:** headline, booking and contact buttons, opening hours
-- **About:** short introduction of the stylist
-- **Services:** carousel with 8 cards, mouse and touch swipe, arrows and dots
-- **Gallery:** asymmetric photo grid
-- **Contact:** address, phone, email, Booksy link and Google Maps
-- **Languages:** switcher in the footer, `?lang=pl|en|ua` in the address, the choice is remembered
-- **Accessibility:** respects the reduced motion setting
+- **Services:** carousel with touch and mouse swipe, arrows and dots
+- **Languages:** Polish, English and Ukrainian, the choice is remembered
+- **Gallery and contact:** photos, opening hours, contact details and Google Maps
+- **Booking:** links to Booksy
+- **Responsive layout:** phones, tablets and desktops
+- **Accessibility:** translated image descriptions, support for reduced motion
 
 ## Getting started
 
-Open `index.html` in a browser or run a local server:
+Open `index.html` in a browser or run a local server (requires Node.js):
 
 ```bash
+git clone https://github.com/kkamilll/hairSalon.git
+cd hairSalon
 npx serve .
 ```
 
 ## Configuration
 
-All contact details and links are sample data.
-
 | What | Where |
 | --- | --- |
-| Texts and translations | `index.html` and the `translations` object in `script.js` |
+| Texts and translations | `index.html` and `script.js` |
 | Address, phone, email, links, map | `index.html` |
-| Colors | CSS variables in `:root` in `styles.css` |
-| Photos | Unsplash and Pexels links in `index.html` and `styles.css` |
+| Colors | `styles.css` |
+| Photos (Unsplash and Pexels) | links in `index.html` and `styles.css` |
 
 ## Deployment
 
-Static files only, so any host works, including GitHub Pages and Netlify.
+Static files only, so any host works. The demo runs on GitHub Pages.
 
 ## Architecture
 
 HTML, CSS and vanilla JavaScript.
 
 ```
-index.html   page and default Polish content
-styles.css   theme, layout, animations
-script.js    menu, carousel, translations
-favicon.svg  browser tab icon
+index.html   page structure and default Polish content
+styles.css   colors, layout and animations
+script.js    menu, carousel and translations
+docs/        screenshot
 ```
 
 ## Author and license
 
-[Kamil](https://github.com/kkamilll). Released under the [MIT license](LICENSE).
+[Kamil](https://github.com/kkamilll). [MIT](LICENSE) license.
