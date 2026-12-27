@@ -5,6 +5,7 @@ Responsive website for a women's hair salon in Polish, English and Ukrainian, bu
 ## Features
 
 - **Hero:** headline, booking and contact buttons, opening hours
+- **About:** short introduction of the stylist
 - **Services:** carousel with 8 cards, mouse and touch swipe, arrows and dots
 - **Gallery:** asymmetric photo grid
 - **Contact:** address, phone, email, Booksy link and Google Maps
@@ -42,8 +43,9 @@ HTML, CSS and vanilla JavaScript.
 index.html   page and default Polish content
 styles.css   theme, layout, animations
 script.js    menu, carousel, translations
+favicon.svg  browser tab icon
 ```
 
 ## Author and license
 
-[Kamil](https://github.com/kkamilll). Released under the MIT license.
+[Kamil](https://github.com/kkamilll). Released under the [MIT license](LICENSE).

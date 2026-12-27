@@ -9,6 +9,7 @@
   --ink-on-dark: #f8fafc;
   --ink-on-dark-muted: #cbd5e1;
   --accent: #3b82f6;
+  --accent-text: #2563eb;
   --accent-light: #93c5fd;
   --accent-hover: #60a5fa;
   --line: #cbd5e1;
@@ -121,22 +122,22 @@ section[id] {
 }
 
 .lang-switch a {
-  font-size: 1.4rem;
-  opacity: 0.45;
-  transition: opacity 0.2s, transform 0.2s, filter 0.2s;
-  text-decoration: none;
-  filter: grayscale(100%);
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .lang-switch a:hover {
-  opacity: 0.85;
-  transform: scale(1.15);
-  filter: grayscale(0%);
+  background: var(--line-light);
+  color: var(--ink);
 }
 
 .lang-switch a.active {
-  opacity: 1;
-  filter: grayscale(0%);
+  background: var(--surface-dark);
+  color: var(--ink-on-dark);
 }
 
 .top-icon-link {
@@ -246,7 +247,7 @@ section[id] {
     linear-gradient(100deg,
       rgba(241, 245, 249, 0.95),
       rgba(241, 245, 249, 0.45)),
-    url("https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=1900&q=80") center/cover no-repeat;
+    url("https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1900&q=80") center/cover no-repeat;
   transform: scale(1.02);
 }
 
@@ -284,9 +285,6 @@ h1 {
   color: var(--ink-muted);
   max-width: 52ch;
   line-height: 1.65;
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
 }
 
 .hero-actions {
@@ -405,7 +403,7 @@ h1 {
   margin: 0 0 0.6rem;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -438,12 +436,9 @@ h1 {
   color: var(--ink-muted);
   line-height: 1.7;
   margin-bottom: 1rem;
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
 }
 
-.about-content .about-lead {
+.about-content p.about-lead {
   font-size: 1.2rem;
   line-height: 1.65;
   color: var(--ink);
@@ -592,9 +587,6 @@ h1 {
   color: var(--ink-muted);
   line-height: 1.6;
   margin: 0;
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
 }
 
 .mosaic {
@@ -667,9 +659,6 @@ h1 {
   font-size: 1.05rem;
   line-height: 1.65;
   max-width: 48ch;
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
 }
 
 .contact-list {
@@ -735,7 +724,7 @@ h1 {
 
 .contact-btn:hover {
   background: var(--accent-hover);
-  color: var(--ink-on-dark);
+  color: var(--surface-dark);
   transform: translateY(-2px);
 }
 
@@ -804,6 +793,19 @@ h1 {
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service.reveal.is-visible {
+    transition:
+      opacity 0.6s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .service.reveal.is-visible:hover {
+    transform: translateY(-6px);
+  }
 }
 
 @media (max-width: 1100px) {
@@ -959,10 +961,6 @@ h1 {
 
   .lang-switch {
     gap: 0.3rem;
-  }
-
-  .lang-switch a {
-    font-size: 1.2rem;
   }
 
   .topbar-inner {

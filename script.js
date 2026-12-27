@@ -8,6 +8,8 @@ const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
 
+let slideLabel = "Slajd";
+
 if (menuToggle && mainNav) {
   const closeMenu = () => {
     mainNav.classList.remove("is-open");
@@ -106,7 +108,7 @@ if (track) {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.classList.add("dot");
-      dot.setAttribute("aria-label", `Slajd ${i + 1}`);
+      dot.setAttribute("aria-label", `${slideLabel} ${i + 1}`);
       if (i === currentIndex) dot.classList.add("is-active");
       dot.addEventListener("click", () => goToSlide(i));
       dotsContainer.appendChild(dot);
@@ -222,6 +224,26 @@ if (track) {
 
 const translations = {
   pl: {
+    meta_desc:
+      "Atelier Nova to profesjonalny salon fryzjerski dla kobiet. Oferujemy strzyżenie damskie, koloryzację premium i pielęgnację. Zarezerwuj wizytę online!",
+    nav_label: "Główna nawigacja",
+    slide_label: "Slajd",
+    map_label: "Mapa lokalizacji salonu",
+    image_alts: [
+      "Fryzjerka układająca włosy klientki",
+      "Modelowanie włosów na szczotce",
+      "Długie włosy w odcieniu lawendy",
+      "Układanie loków w salonie",
+      "Mycie i pielęgnacja włosów",
+      "Kobieta z naturalnymi, kręconymi włosami",
+      "Długie włosy o wyrównanym kolorze",
+      "Panna młoda w ślubnej fryzurze",
+      "Nożyczki i szczotka fryzjerska",
+      "Klientka przy myjni fryzjerskiej",
+      "Mycie włosów szamponem",
+      "Kręcenie włosów lokówką",
+      "Suszarka, prostownica i szczotki",
+    ],
     page_title: "Atelier Nova | Salon Fryzjerski dla Kobiet",
     logo_sub: "Salon Fryzjerski",
     nav_about: "O mnie",
@@ -279,6 +301,26 @@ const translations = {
     foot_desc: "Salon fryzjerski dla kobiet",
   },
   en: {
+    meta_desc:
+      "Atelier Nova is a professional women's hair salon. We offer haircuts, premium coloring and hair care. Book your appointment online!",
+    nav_label: "Main navigation",
+    slide_label: "Slide",
+    map_label: "Salon location map",
+    image_alts: [
+      "Hairdresser styling a client's hair",
+      "Blow-drying hair with a round brush",
+      "Long lavender-colored hair",
+      "Styling curls in the salon",
+      "Hair washing and care",
+      "Woman with natural curly hair",
+      "Long hair with an even color",
+      "Bride with a wedding hairstyle",
+      "Hairdressing scissors and brush",
+      "Client at the salon wash basin",
+      "Washing hair with shampoo",
+      "Curling hair with a curling iron",
+      "Hair dryer, straightener and brushes",
+    ],
     page_title: "Atelier Nova | Women's Hair Salon",
     logo_sub: "Hair Salon",
     nav_about: "About me",
@@ -335,6 +377,26 @@ const translations = {
     foot_desc: "Women's hair salon",
   },
   ua: {
+    meta_desc:
+      "Atelier Nova - професійна жіноча перукарня. Пропонуємо жіночі стрижки, преміум фарбування та догляд за волоссям. Запишіться онлайн!",
+    nav_label: "Головна навігація",
+    slide_label: "Слайд",
+    map_label: "Карта розташування салону",
+    image_alts: [
+      "Перукарка укладає волосся клієнтки",
+      "Укладання волосся феном і щіткою",
+      "Довге волосся лавандового відтінку",
+      "Укладання локонів у салоні",
+      "Миття та догляд за волоссям",
+      "Жінка з природним кучерявим волоссям",
+      "Довге волосся з рівним кольором",
+      "Наречена з весільною зачіскою",
+      "Перукарські ножиці та щітка",
+      "Клієнтка біля перукарської мийки",
+      "Миття волосся шампунем",
+      "Завивка волосся плойкою",
+      "Фен, випрямляч і щітки",
+    ],
     page_title: "Atelier Nova | Жіноча Перукарня",
     logo_sub: "Перукарня",
     nav_about: "Про мене",
@@ -471,6 +533,22 @@ function setLanguage(lang) {
   if (prevBtn) prevBtn.setAttribute("aria-label", dict.prev_service_label);
   if (nextBtn) nextBtn.setAttribute("aria-label", dict.next_service_label);
 
+  document
+    .querySelector('meta[name="description"]')
+    ?.setAttribute("content", dict.meta_desc);
+  mainNav?.setAttribute("aria-label", dict.nav_label);
+  document.querySelector("#mapa iframe")?.setAttribute("title", dict.map_label);
+
+  // image_alts follows the order of images in index.html
+  document.querySelectorAll("main img").forEach((img, i) => {
+    if (dict.image_alts[i]) img.alt = dict.image_alts[i];
+  });
+
+  slideLabel = dict.slide_label;
+  dotsContainer?.querySelectorAll(".dot").forEach((dot, i) => {
+    dot.setAttribute("aria-label", `${slideLabel} ${i + 1}`);
+  });
+
   document.querySelectorAll(".lang-switch a").forEach((a) => {
     const isActive = a.dataset.lang === lang;
     a.classList.toggle("active", isActive);
@@ -488,6 +566,12 @@ document.querySelectorAll(".lang-switch a").forEach((a) => {
     e.preventDefault();
     const lang = a.dataset.lang;
     setLanguage(lang);
+    // Keep the address in sync so a refresh does not restore the old language
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", lang);
+      history.replaceState(null, "", url);
+    } catch {}
   });
 });
 
@@ -503,6 +587,4 @@ const initialLang = translations[urlLang]
     ? savedLang
     : "pl";
 
-if (initialLang !== "pl") {
-  setLanguage(initialLang);
-}
+setLanguage(initialLang);
