@@ -1,58 +1,49 @@
-# Atelier Nova - Hair Salon Website
+# Atelier Nova
 
-Static, responsive landing page for a women's hair salon with Polish, English, and Ukrainian language support. Built with HTML, CSS, and vanilla JavaScript, with no frameworks or build tools.
+Responsive website for a women's hair salon in Polish, English and Ukrainian, built without frameworks or build tools.
 
-## What's Included
+## Features
 
-- **Header & Navigation**: Sticky top bar with separate pill navigation buttons, social links, Booksy button, and a collapsible mobile menu.
-- **Hero Section**: Main headline, booking/contact actions, opening hours card, and subtle desktop mouse parallax.
-- **About Section**: Two-column layout with photo and salon description.
-- **Services Carousel**: 8 service cards with drag/touch swipe support, arrow navigation, and pagination dots (3 cards on desktop, 2 on tablet, 1 on mobile).
-- **Gallery**: Asymmetric responsive photo grid.
-- **Contact & Map**: Contact card with address, phone, email, Booksy link, and an embedded Google Maps view.
-- **Multilingual Support (PL / EN / UA)**: Client-side translations switched from the footer, supporting `?lang=pl|en|ua` URL parameters and `localStorage` persistence.
+- **Hero:** headline, booking and contact buttons, opening hours
+- **Services:** carousel with 8 cards, mouse and touch swipe, arrows and dots
+- **Gallery:** asymmetric photo grid
+- **Contact:** address, phone, email, Booksy link and Google Maps
+- **Languages:** switcher in the footer, `?lang=pl|en|ua` in the address, the choice is remembered
+- **Accessibility:** respects the reduced motion setting
 
-## Tech Stack
+## Getting started
 
-- HTML5
-- CSS3 (custom properties, Flexbox, Grid, `prefers-reduced-motion` support)
-- Vanilla JavaScript (ES6+, `IntersectionObserver`)
-- Google Fonts (Inter, Cormorant Garamond)
-
-## Project Structure
-
-```text
-HairSalon/
-├── index.html   - Page markup and default Polish content
-├── styles.css   - Theme variables, layout, animations, and responsive breakpoints
-├── script.js    - Mobile menu, scroll reveal, services carousel, and translations
-└── README.md    - Project documentation
-```
-
-## Running Locally
-
-Clone the repository:
-
-```bash
-git clone https://github.com/your-username/hair-salon.git
-cd hair-salon
-```
-
-Open `index.html` directly in your browser, or run a local static server, for example:
+Open `index.html` in a browser or run a local server:
 
 ```bash
 npx serve .
 ```
 
-## Customization
+## Configuration
 
-All brand details, contact information, and links are sample placeholders:
+All contact details and links are sample data.
 
-- **Brand, text, and translations**: Edit `index.html` and the `translations` object in `script.js`.
-- **Contact info, links, and map**: Replace the address, `tel:`, `mailto:`, Booksy/social URLs, and the Google Maps `iframe` in `index.html`.
-- **Color palette**: Update the CSS variables in `:root` at the top of `styles.css`.
-- **Images**: Replace the external Unsplash/Pexels URLs in `index.html` and `styles.css` with your own assets.
+| What | Where |
+| --- | --- |
+| Texts and translations | `index.html` and the `translations` object in `script.js` |
+| Address, phone, email, links, map | `index.html` |
+| Colors | CSS variables in `:root` in `styles.css` |
+| Photos | Unsplash and Pexels links in `index.html` and `styles.css` |
 
-## License
+## Deployment
 
-MIT License
+Static files only, so any host works, including GitHub Pages and Netlify.
+
+## Architecture
+
+HTML, CSS and vanilla JavaScript.
+
+```
+index.html   page and default Polish content
+styles.css   theme, layout, animations
+script.js    menu, carousel, translations
+```
+
+## Author and license
+
+[Kamil](https://github.com/kkamilll). Released under the MIT license.
