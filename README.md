@@ -36,7 +36,7 @@ npx serve .
 
 ## Hosting
 
-Static files only, so any host works. The demo runs on GitHub Pages.
+Static files only, without a server or a database, so any host works. The demo runs on GitHub Pages.
 
 ## Architecture
 
