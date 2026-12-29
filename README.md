@@ -34,7 +34,7 @@ npx serve .
 | Colors | `styles.css` |
 | Photos (Unsplash and Pexels) | links in `index.html` and `styles.css` |
 
-## Deployment
+## Hosting
 
 Static files only, so any host works. The demo runs on GitHub Pages.
 
